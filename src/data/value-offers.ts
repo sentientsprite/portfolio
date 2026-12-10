@@ -1,7 +1,7 @@
 /** Shared copy for the seven value offerings added to the showroom. */
 
 export const NEMO_SCORE_URL = 'https://nemo-app-v-1.vercel.app/';
-export const SPRYTE_URL = 'https://spryte-site.vercel.app/';
+export const SPRYTE_URL = 'https://sentientsprite.github.io/portfolio/contact/';
 
 /**
  * Lead capture on this portfolio (only these two):
@@ -173,7 +173,7 @@ export const moduleQuiz = {
       stage: 'Prioritize prospects',
       product: 'Spryte Lead Audit Tool',
       href: '/work/spryte',
-      demo: 'https://spryte-site.vercel.app/',
+      demo: 'https://sentientsprite.github.io/portfolio/contact/',
       blurb: 'Score who to pursue first so outreach time goes to the highest-likelihood opportunities.',
     },
     measure: {
