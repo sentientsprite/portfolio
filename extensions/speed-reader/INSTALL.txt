@@ -10,6 +10,8 @@ Use it
 - Highlight any text on a normal website
 - Right-click → "Speed read selection"
 - Or press Alt+Shift+S
+- Press Start to begin, Pause to hold, Restart to go back to the first word
+- Space toggles Start/Pause · R restarts · Esc closes
 - Drag the WPM slider up to 1500
 
 Notes

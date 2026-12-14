@@ -101,6 +101,7 @@
     var currentWord = 0;
     var active = false;
     var paused = false;
+    var finished = false;
     var wpm = 350;
 
     function clearTimer() {
@@ -116,12 +117,20 @@
 
     function showWord() {
       if (currentWord >= words.length) {
-        stop();
+        clearTimer();
+        active = false;
+        paused = false;
+        finished = true;
         callbacks.onDone();
         return;
       }
       callbacks.onWord(pivot(words[currentWord]), currentWord, words.length);
       currentWord++;
+    }
+
+    function showFirstWord() {
+      if (!words.length) return;
+      callbacks.onWord(pivot(words[0]), 0, words.length);
     }
 
     function startInterval() {
@@ -133,26 +142,61 @@
       clearTimer();
       active = false;
       paused = false;
+      finished = false;
       currentWord = 0;
       words = [];
     }
 
+    function load(text, wpmVal) {
+      stop();
+      var raw = String(text || '')
+        .split(/\s+/)
+        .filter(Boolean);
+      if (!raw.length) {
+        callbacks.onEmpty();
+        return false;
+      }
+      wpm = clampWpm(wpmVal);
+      words = preprocessWords(raw);
+      currentWord = 0;
+      showFirstWord();
+      return true;
+    }
+
+    function beginPlayback() {
+      finished = false;
+      active = true;
+      paused = false;
+      showFirstWord();
+      currentWord = 1;
+      startInterval();
+    }
+
+    function play() {
+      if (!words.length) return false;
+      if (finished || currentWord === 0) {
+        beginPlayback();
+        return true;
+      }
+      finished = false;
+      active = true;
+      paused = false;
+      startInterval();
+      return true;
+    }
+
     return {
+      prepare: load,
       start: function (text, wpmVal) {
-        stop();
-        var raw = String(text || '')
-          .split(/\s+/)
-          .filter(Boolean);
-        if (!raw.length) {
-          callbacks.onEmpty();
-          return;
-        }
-        wpm = clampWpm(wpmVal);
-        words = preprocessWords(raw);
+        if (!load(text, wpmVal)) return;
+        play();
+      },
+      play: play,
+      restart: function () {
+        if (!words.length) return false;
         currentWord = 0;
-        active = true;
-        paused = false;
-        startInterval();
+        beginPlayback();
+        return true;
       },
       stop: stop,
       pause: function () {
@@ -169,11 +213,17 @@
         wpm = clampWpm(wpmVal);
         if (active && !paused) startInterval();
       },
+      hasPassage: function () {
+        return words.length > 0;
+      },
       isActive: function () {
         return active;
       },
       isPaused: function () {
         return paused;
+      },
+      isFinished: function () {
+        return finished;
       },
     };
   }
