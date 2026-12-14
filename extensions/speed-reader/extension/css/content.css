@@ -150,6 +150,27 @@
   background: #10b981;
 }
 
+#rk-speed-reader-host .rk-sr-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#rk-speed-reader-host .rk-sr-btn-ghost {
+  background: #171717;
+  color: #e5e7eb;
+  border: 1px solid #404040;
+}
+
+#rk-speed-reader-host .rk-sr-btn-ghost:hover {
+  background: #262626;
+}
+
+#rk-speed-reader-host .rk-sr-btn:focus-visible,
+#rk-speed-reader-host .rk-sr-btn-ghost:focus-visible {
+  outline: 2px solid #6ee7b7;
+  outline-offset: 2px;
+}
+
 #rk-speed-reader-host .rk-sr-hint {
   margin: 10px 0 0;
   text-align: center;

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "RK Speed Reader",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Highlight any text, right-click, and speed-read it Spritz-style. Max 1500 WPM. Runs fully offline.",
   "permissions": ["contextMenus", "storage", "activeTab", "scripting"],
   "background": {
